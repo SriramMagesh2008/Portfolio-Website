@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Sriram Magesh — Aspiring IT/OT Cybersecurity Engineer. ICS, Network Security, Industrial Security, Ethical Systems.">
+<link rel="icon" href="data:,">
+<title>Sriram Magesh — Aspiring IT/OT Cybersecurity Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07111f;
+    --bg-2:#0a192e;
+    --panel:#0d1f38;
+    --panel-2:#10263f;
+    --line:rgba(148,197,255,.16);
+    --line-strong:rgba(45,212,191,.35);
+    --text:#eef6ff;
+    --muted:#a9bfd6;
+    --muted-2:#7f97b2;
+    --teal:#2dd4bf;
+    --cyan:#38bdf8;
+    --teal-dark:#0f766e;
+    --radius:18px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{
+    margin:0;background:
+      radial-gradient(900px 520px at 85% -5%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(760px 480px at -10% 28%, rgba(45,212,191,.10), transparent 55%),
+      linear-gradient(180deg,#07111f 0%,#081627 46%,#07111f 100%);
+    color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:17px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:rgba(45,212,191,.35)}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,17,31,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;min-height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;margin-right:auto}
+  .monogram{
+    width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;
+    font-family:Archivo,sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em;color:#04211d;
+    background:linear-gradient(135deg,var(--teal),var(--cyan));
+    box-shadow:0 8px 24px rgba(45,212,191,.25);
+  }
+  .brand-text{line-height:1.15}
+  .brand-text strong{display:block;font-family:Archivo,sans-serif;font-size:16px;letter-spacing:.01em}
+  .brand-text span{display:block;font-size:12.5px;color:var(--muted)}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;
+    padding:10px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+    transition:color .2s,background .2s;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(148,197,255,.10)}
+  .nav-cta{display:flex;gap:10px;margin-left:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:44px;padding:10px 20px;border-radius:999px;text-decoration:none;
+    font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s,background .18s,border-color .18s;
+  }
+  .btn svg{width:18px;height:18px;flex:0 0 18px}
+  .btn-primary{background:linear-gradient(135deg,var(--teal),#22c3d6);color:#03211c}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-ghost{background:rgba(148,197,255,.06);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--line-strong);background:rgba(45,212,191,.08)}
+  .btn-small{min-height:40px;padding:8px 16px;font-size:14px}
+  .menu-btn{
+    display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(148,197,255,.06);color:var(--text);cursor:pointer;place-items:center;
+  }
+  .menu-btn svg{width:22px;height:22px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 56px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(148,197,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(148,197,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(760px 460px at 70% 20%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(760px 460px at 70% 20%,#000 30%,transparent 75%);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;
+    font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);
+    border:1px solid var(--line-strong);background:rgba(45,212,191,.07);
+    padding:7px 14px;border-radius:999px;margin-bottom:24px;
+  }
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+  h1{
+    font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(44px,6.4vw,72px);line-height:1.02;margin:0 0 14px;
+  }
+  h1 .accent{background:linear-gradient(92deg,var(--teal),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .headline{font-family:Archivo,sans-serif;font-size:clamp(21px,2.6vw,27px);font-weight:600;color:#d7e9fb;margin:0 0 18px;line-height:1.3}
+  .focus-line{
+    font-family:"IBM Plex Mono",monospace;font-size:14.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 22px;
+  }
+  .focus-line b{color:var(--text);font-weight:500}
+  .focus-line span.dot{color:var(--teal)}
+  .lede{color:var(--muted);font-size:18px;max-width:56ch;margin:0 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+  .meta-chip{
+    display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);
+    border:1px solid var(--line);background:rgba(13,31,56,.6);padding:8px 14px;border-radius:999px;min-height:38px;
+  }
+  .meta-chip svg{width:16px;height:16px;color:var(--teal);flex:0 0 16px}
+
+  /* Network panel */
+  .net-panel{
+    background:linear-gradient(160deg,rgba(16,38,63,.92),rgba(10,25,46,.92));
+    border:1px solid var(--line);border-radius:24px;padding:22px;
+    box-shadow:0 30px 70px rgba(0,0,0,.42);
+  }
+  .net-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+  .net-head h2{font-family:Archivo,sans-serif;font-size:16px;margin:0;letter-spacing:.01em}
+  .net-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
+  .net-svg{width:100%;height:auto;display:block}
+  .net-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .net-legend div{
+    border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:rgba(7,17,31,.45);
+    font-size:13.5px;color:var(--muted);line-height:1.45;
+  }
+  .net-legend b{display:block;color:var(--text);font-size:14px;font-weight:600}
+  .pulse{animation:pulse 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  .pulse.d1{animation-delay:.7s}.pulse.d2{animation-delay:1.4s}.pulse.d3{animation-delay:2.1s}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+  /* Stats strip */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;
+    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0 0;
+  }
+  .stat{background:rgba(10,25,46,.88);padding:22px 20px}
+  .stat b{font-family:Archivo,sans-serif;font-size:32px;font-weight:800;display:block;line-height:1;color:var(--text)}
+  .stat b em{font-style:normal;color:var(--teal)}
+  .stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.45}
+
+  /* ---------- Sections ---------- */
+  section{padding:78px 0 10px}
+  .sec-head{max-width:720px;margin-bottom:38px}
+  .sec-kicker{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--teal);display:flex;align-items:center;gap:12px;margin:0 0 14px;
+  }
+  .sec-kicker::after{content:"";height:1px;width:52px;background:var(--line-strong)}
+  .sec-head h2{font-family:Archivo,sans-serif;font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.015em;line-height:1.12;margin:0 0 12px}
+  .sec-head p{color:var(--muted);margin:0;font-size:17.5px}
+
+  /* Focus */
+  .focus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .focus-card{
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;
+    transition:border-color .2s,transform .2s;
+  }
+  .focus-card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+  .icon-badge{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+    background:rgba(45,212,191,.10);border:1px solid var(--line-strong);color:var(--teal);
+  }
+  .icon-badge svg{width:24px;height:24px}
+  .focus-card h3{font-family:Archivo,sans-serif;font-size:18px;margin:0 0 8px}
+  .focus-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+
+  /* Projects */
+  .project-feature{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;
+    background:linear-gradient(150deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-strong);border-radius:24px;margin-bottom:18px;
+  }
+  .project-visual{
+    min-height:320px;display:grid;place-items:center;padding:28px;position:relative;
+    background:
+      radial-gradient(420px 300px at 50% 45%,rgba(45,212,191,.16),transparent 65%),
+      linear-gradient(160deg,#0b2138,#08182c);
+    border-right:1px solid var(--line);
+  }
+  .project-visual svg{width:100%;max-width:430px;height:auto}
+  .project-body{padding:34px 34px 30px;display:flex;flex-direction:column}
+  .project-tag{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+  .project-body h3,.project-card h3{font-family:Archivo,sans-serif;font-size:27px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+  .project-sub{color:#c9def2;font-weight:600;font-size:16.5px;margin:0 0 14px}
+  .project-body p.desc,.project-card p.desc{color:var(--muted);margin:0 0 14px;font-size:16px}
+  .project-body ul,.project-card ul{margin:0 0 20px;padding:0;list-style:none}
+  .project-body li,.project-card li{position:relative;padding-left:24px;color:var(--muted);font-size:15.5px;margin-bottom:8px;line-height:1.55}
+  .project-body li::before,.project-card li::before{
+    content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;
+    background:var(--teal);transform:rotate(45deg);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#cfe6f7;
+    border:1px solid var(--line);background:rgba(7,17,31,.5);padding:6px 11px;border-radius:999px;
+  }
+  .project-link{margin-top:20px;align-self:flex-start}
+  .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .project-card{
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;
+    transition:border-color .2s,transform .2s;
+  }
+  .project-card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+  .project-card .mini-visual{
+    border:1px solid var(--line);border-radius:16px;background:rgba(7,17,31,.5);
+    padding:16px;margin-bottom:22px;display:grid;place-items:center;
+  }
+  .project-card .mini-visual svg{width:100%;max-width:360px;height:auto}
+
+  /* Timeline */
+  .timeline{position:relative;margin-left:8px;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--teal),rgba(56,189,248,.15))}
+  .t-item{position:relative;padding-bottom:34px}
+  .t-item:last-child{padding-bottom:4px}
+  .t-item::before{
+    content:"";position:absolute;left:-34px;top:8px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--teal);box-shadow:0 0 0 5px rgba(45,212,191,.12);
+  }
+  .t-card{
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;
+  }
+  .t-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+  .t-card h3{font-family:Archivo,sans-serif;font-size:21px;margin:0}
+  .t-date{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--teal);white-space:nowrap}
+  .t-org{color:#c9def2;font-weight:600;margin:0 0 14px;font-size:16px}
+  .t-org span{color:var(--muted);font-weight:400}
+  .t-card ul{margin:0;padding:0;list-style:none}
+  .t-card li{position:relative;padding-left:24px;color:var(--muted);font-size:15.5px;margin-bottom:8px;line-height:1.6}
+  .t-card li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .skill-group{
+    grid-column:span 2;background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;
+  }
+  .skill-group.wide{grid-column:span 3}
+  .skill-group h3{
+    font-family:Archivo,sans-serif;font-size:16.5px;margin:0 0 16px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .skill-group h3 svg{width:20px;height:20px;color:var(--teal);flex:0 0 20px}
+  .skill-group .chips{margin-top:0}
+
+  /* Open source */
+  .oss{
+    background:linear-gradient(150deg,rgba(16,38,63,.95),rgba(9,28,44,.95));
+    border:1px solid var(--line);border-radius:24px;padding:34px;
+    display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:start;
+  }
+  .oss h3{font-family:Archivo,sans-serif;font-size:24px;margin:0 0 12px}
+  .oss p{color:var(--muted);margin:0 0 14px;font-size:16px}
+  .oss-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .oss-item{
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(7,17,31,.45);
+    font-family:Archivo,sans-serif;font-weight:700;font-size:16px;
+    display:flex;align-items:center;gap:12px;min-height:58px;
+  }
+  .oss-item svg{width:20px;height:20px;color:var(--teal);flex:0 0 20px}
+  .oss-item span{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* Education + certs */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .edu-card{
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  }
+  .edu-card .t-date{display:block;margin-bottom:12px}
+  .edu-card h3{font-family:Archivo,sans-serif;font-size:20px;line-height:1.35;margin:0 0 8px}
+  .edu-card p{margin:0;color:var(--muted);font-size:15.5px}
+  .edu-card p b{color:var(--text);font-weight:600}
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cert{
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(13,31,56,.55);
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .cert svg{width:22px;height:22px;color:var(--teal);flex:0 0 22px;margin-top:2px}
+  .cert b{display:block;font-family:Archivo,sans-serif;font-size:15.5px;line-height:1.4}
+  .cert span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:3px}
+
+  /* Contact */
+  .contact{
+    margin-top:78px;border:1px solid var(--line-strong);border-radius:28px;overflow:hidden;position:relative;
+    background:
+      radial-gradient(640px 340px at 88% 0%,rgba(56,189,248,.18),transparent 60%),
+      radial-gradient(520px 320px at 0% 110%,rgba(45,212,191,.16),transparent 60%),
+      linear-gradient(150deg,#0e2745,#0a1c33);
+    padding:52px 48px;
+  }
+  .contact h2{font-family:Archivo,sans-serif;font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.12;margin:0 0 14px;max-width:18ch;letter-spacing:-.015em}
+  .contact p{color:var(--muted);max-width:62ch;margin:0 0 28px;font-size:17.5px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .contact-loc{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;margin-left:6px;min-height:40px}
+  .contact-loc svg{width:17px;height:17px;color:var(--teal)}
+
+  footer{padding:44px 0 54px;color:var(--muted-2);font-size:14.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:28px}
+  .foot .brand-text strong{color:var(--text)}
+  .foot nav{display:flex;flex-wrap:wrap;gap:4px}
+  .foot nav a{color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+  .foot nav a:hover{color:var(--text);background:rgba(148,197,255,.08)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1020px){
+    .focus-grid{grid-template-columns:1fr 1fr}
+    .cert-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .nav-links.open{
+      display:flex;flex-direction:column;align-items:stretch;position:absolute;top:72px;left:16px;right:16px;
+      background:#0b1d33;border:1px solid var(--line);border-radius:18px;padding:12px;
+      box-shadow:0 28px 60px rgba(0,0,0,.5);
+    }
+    .nav-links.open a{min-height:48px;padding:12px 16px;font-size:16px}
+    .menu-btn{display:grid}
+    .nav-cta .btn-ghost{display:none}
+  }
+  @media (max-width:860px){
+    .hero{padding:48px 0 44px}
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .project-feature{grid-template-columns:1fr}
+    .project-visual{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+    .project-grid,.edu-grid,.oss{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .skill-group,.skill-group.wide{grid-column:span 3}
+    section{padding-top:60px}
+    .contact{padding:38px 26px;margin-top:60px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .brand-text span{display:none}
+    .nav-cta{display:none}
+    .focus-grid,.cert-grid,.oss-list{grid-template-columns:1fr}
+    .skill-group,.skill-group.wide{grid-column:span 6}
+    .net-legend{grid-template-columns:1fr}
+    .project-body,.project-card,.oss,.t-card{padding:24px 20px}
+    .timeline{padding-left:28px;margin-left:2px}
+    .t-item::before{left:-28px}
+    .hero-actions .btn{flex:1 1 auto}
+    .contact-actions .btn{flex:1 1 100%}
+    .contact-loc{margin-left:0}
+    .stat{padding:18px 16px}
+    .stat b{font-size:27px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .pulse{animation:none;opacity:.8}
+    .btn,.focus-card,.project-card{transition:none}
+    .btn:hover,.focus-card:hover,.project-card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Sriram Magesh — back to top">
+      <span class="monogram" aria-hidden="true">SM</span>
+      <span class="brand-text"><strong>Sriram Magesh</strong><span>Aspiring IT/OT Cybersecurity Engineer</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-small" href="https://www.linkedin.com/in/srirammagesh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn btn-primary btn-small" href="https://github.com/SriramMagesh2008" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05.78 2.12v3.14c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><i aria-hidden="true"></i> Al Khobar, Saudi Arabia</p>
+          <h1>Sriram <span class="accent">Magesh</span></h1>
+          <p class="headline">Aspiring IT/OT Cybersecurity Engineer</p>
+          <p class="focus-line" aria-label="Focus areas: ICS, Network Security, Industrial Security, Ethical Systems">
+            <b>ICS</b><span class="dot" aria-hidden="true">•</span>
+            <b>Industrial Security</b><span class="dot" aria-hidden="true">•</span>
+            <b>Network Security</b><span class="dot" aria-hidden="true">•</span>
+            <b>Ethical Systems</b>
+          </p>
+          <p class="lede">First-year B.Tech Computer Science student at NIT Bhopal, building toward industrial and operational security — through hands-on projects, cybersecurity labs, internships, and open-source contributions.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View featured projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#experience">Experience</a>
+          </div>
+          <div class="hero-meta">
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5ZM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>
+              B.Tech CSE · NIT Bhopal
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg>
+              IT/OT Security
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Al Khobar, Saudi Arabia
+            </span>
+          </div>
+        </div>
+
+        <div class="net-panel" aria-label="Illustration of an industrial network: sensors and controllers connected through a firewall to monitoring systems">
+          <div class="net-head">
+            <h2>Industrial network, at a glance</h2>
+            <span>IT / OT</span>
+          </div>
+          <svg class="net-svg" viewBox="0 0 520 340" role="img" aria-label="Diagram showing field instruments, PLC and DCS connected through a firewall to SCADA and security monitoring">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <!-- links -->
+            <g stroke="rgba(148,197,255,.35)" stroke-width="1.6" fill="none">
+              <path d="M92 84 L196 140"/><path d="M92 172 L196 162"/><path d="M92 260 L196 184"/>
+              <path d="M268 162 L372 92"/><path d="M268 162 L372 172"/><path d="M268 162 L372 252"/>
+              <path d="M232 120 L232 92"/><path d="M232 204 L232 238"/>
+            </g>
+            <g fill="#2dd4bf">
+              <circle class="pulse" cx="144" cy="112" r="4"/>
+              <circle class="pulse d1" cx="144" cy="167" r="4"/>
+              <circle class="pulse d2" cx="320" cy="127" r="4"/>
+              <circle class="pulse d3" cx="320" cy="207" r="4"/>
+            </g>
+            <!-- left nodes -->
+            <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#cfe6f7" text-anchor="middle">
+              <g><rect x="34" y="58" width="116" height="52" rx="12" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="92" y="81">FIELD</text><text x="92" y="98" fill="#7f97b2">instruments</text></g>
+              <g><rect x="34" y="146" width="116" height="52" rx="12" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="92" y="169">PLC</text><text x="92" y="186" fill="#7f97b2">controller</text></g>
+              <g><rect x="34" y="234" width="116" height="52" rx="12" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="92" y="257">ESD</text><text x="92" y="274" fill="#7f97b2">safety system</text></g>
+              <!-- right nodes -->
+              <g><rect x="372" y="66" width="116" height="52" rx="12" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="430" y="89">SCADA</text><text x="430" y="106" fill="#7f97b2">basics</text></g>
+              <g><rect x="372" y="146" width="116" height="52" rx="12" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="430" y="169">DCS</text><text x="430" y="186" fill="#7f97b2">control</text></g>
+              <g><rect x="372" y="226" width="116" height="52" rx="12" fill="#0a1c33" stroke="rgba(45,212,191,.55)"/><text x="430" y="249">MONITOR</text><text x="430" y="266" fill="#7f97b2">anomalies</text></g>
+            </g>
+            <!-- center shield -->
+            <g>
+              <circle cx="232" cy="162" r="52" fill="rgba(45,212,191,.08)" stroke="rgba(45,212,191,.35)"/>
+              <path d="M232 126l30 11v22c0 19-13 31-30 38-17-7-30-19-30-38v-22l30-11Z" fill="none" stroke="url(#shieldGrad)" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M218 161l10 10 19-20" fill="none" stroke="#2dd4bf" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="232" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#7f97b2" letter-spacing="2">FIREWALL</text>
+            </g>
+          </svg>
+          <div class="net-legend">
+            <div><b>Operational side</b>ICS environments, field instruments, PLC, DCS &amp; SCADA basics.</div>
+            <div><b>Security side</b>Network monitoring, firewall systems, and anomaly detection.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats reveal" aria-label="Highlights">
+        <div class="stat"><b>3</b><span>Featured projects, from OT monitoring to web security</span></div>
+        <div class="stat"><b>2</b><span>Software engineering internships in 2026</span></div>
+        <div class="stat"><b>4</b><span>Open-source security projects contributed to / explored</span></div>
+        <div class="stat"><b>6</b><span>Certifications &amp; training programmes completed</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT / FOCUS ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">About</p>
+        <h2>Learning how industrial systems stay safe — and building the tools to prove it.</h2>
+        <p>I’m a first-year B.Tech Computer Science student at the National Institute of Technology Bhopal, aspiring to become an IT/OT Cybersecurity Engineer. My interests sit where software meets the plant floor: cybersecurity, industrial automation, ICS environments, and digital &amp; operational security. I’m building technical fundamentals and practical skills through hands-on projects, cybersecurity labs, internships, and open-source contributions — with a focus on industrial security, digital security, and real-world engineering applications.</p>
+      </div>
+      <div class="focus-grid">
+        <article class="focus-card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
+          <h3>ICS &amp; OT Security</h3>
+          <p>Understanding industrial control environments — ICS, ESD, DCS, PLC, SCADA basics, and field instruments — and how to protect them.</p>
+        </article>
+        <article class="focus-card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4 5.8 16.8M12 7.4l6.2 9.4M7.4 19h9.2"/></svg></div>
+          <h3>Network Security</h3>
+          <p>Monitoring traffic for suspicious communication patterns, unknown devices, and policy violations across IT/OT boundaries.</p>
+        </article>
+        <article class="focus-card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg></div>
+          <h3>Industrial Security</h3>
+          <p>Practical, engineering-first security for real-world systems — where safety, reliability, and uptime matter as much as defence.</p>
+        </article>
+        <article class="focus-card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg></div>
+          <h3>Ethical Systems</h3>
+          <p>Testing only with authorisation, reporting findings responsibly, and building security tooling that helps defenders.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Projects Section</p>
+        <h2>Projects</h2>
+        <p>Hands-on builds that connect software engineering with security — starting with industrial network monitoring.</p>
+      </div>
+
+      <article class="project-feature reveal">
+        <div class="project-visual" aria-hidden="true">
+          <svg viewBox="0 0 440 300">
+            <g stroke="rgba(148,197,255,.35)" stroke-width="1.6" fill="none">
+              <path d="M70 70 L170 130"/><path d="M70 150 L170 150"/><path d="M70 230 L170 170"/>
+              <path d="M250 150 L350 90"/><path d="M250 150 L350 210"/>
+            </g>
+            <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#cfe6f7" text-anchor="middle">
+              <g><rect x="18" y="48" width="104" height="44" rx="11" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="70" y="74">DEVICE A</text></g>
+              <g><rect x="18" y="128" width="104" height="44" rx="11" fill="#0a1c33" stroke="rgba(251,191,36,.65)"/><text x="70" y="148">UNKNOWN</text><text x="70" y="163" fill="#fbbf24" font-size="10.5">flagged</text></g>
+              <g><rect x="18" y="208" width="104" height="44" rx="11" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="70" y="234">DEVICE B</text></g>
+              <g><rect x="318" y="68" width="104" height="44" rx="11" fill="#0a1c33" stroke="rgba(45,212,191,.55)"/><text x="370" y="94">DASHBOARD</text></g>
+              <g><rect x="318" y="188" width="104" height="44" rx="11" fill="#0a1c33" stroke="rgba(148,197,255,.3)"/><text x="370" y="214">ALERTS</text></g>
+            </g>
+            <circle cx="210" cy="150" r="42" fill="rgba(45,212,191,.08)" stroke="rgba(45,212,191,.4)"/>
+            <path d="M210 124l22 8v16c0 14-9.5 23-22 28-12.5-5-22-14-22-28v-16l22-8Z" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle class="pulse" cx="120" cy="100" r="4" fill="#2dd4bf"/>
+            <circle class="pulse d2" cx="284" cy="180" r="4" fill="#2dd4bf"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <p class="project-tag">Featured · Industrial Security</p>
+          <h3>OT Sentinel</h3>
+          <p class="project-sub">Industrial Security Traffic Monitoring</p>
+          <p class="desc">An industrial network security monitoring prototype built to identify suspicious communication patterns and potential security anomalies in OT environments.</p>
+          <ul>
+            <li>Rule-based detection over industrial network traffic data</li>
+            <li>Interactive Streamlit dashboard highlighting unknown devices and unusual network connections</li>
+            <li>Surfaces potential IT/OT policy violations for review</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">CSV</span>
+            <span class="chip">Rule-Based Detection</span><span class="chip">Industrial Network Security</span>
+          
+      </article>
+
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="mini-visual" aria-hidden="true">
+            <svg viewBox="0 0 380 150">
+              <rect x="20" y="18" width="340" height="114" rx="14" fill="#08182c" stroke="rgba(148,197,255,.3)"/>
+              <circle cx="44" cy="40" r="5" fill="#f87171"/><circle cx="64" cy="40" r="5" fill="#fbbf24"/><circle cx="84" cy="40" r="5" fill="#2dd4bf"/>
+              <rect x="108" y="31" width="200" height="18" rx="9" fill="rgba(148,197,255,.12)"/>
+              <g font-family="IBM Plex Mono, monospace" font-size="11.5">
+                <text x="40" y="82" fill="#2dd4bf">HTTPS</text><rect x="118" y="72" width="150" height="10" rx="5" fill="rgba(45,212,191,.45)"/>
+                <text x="40" y="106" fill="#fbbf24">HEADERS</text><rect x="118" y="96" width="96" height="10" rx="5" fill="rgba(251,191,36,.45)"/>
+                <text x="40" y="128" fill="#38bdf8">COOKIES</text><rect x="118" y="118" width="122" height="10" rx="5" fill="rgba(56,189,248,.45)"/>
+              </g>
+            </svg>
+          </div>
+          <p class="project-tag">Web Security</p>
+          <h3>VulnScope</h3>
+          <p class="project-sub">Web Application Security Assessment Tool</p>
+          <p class="desc">Analyses authorised website targets for common security misconfigurations and generates structured vulnerability reports.</p>
+          <ul>
+            <li>Checks HTTP security headers, cookie security attributes, and HTTPS configuration</li>
+            <li>Flags information disclosure with severity-based findings</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Streamlit</span>
+            <span class="chip">Requests</span><span class="chip">OWASP Top 10</span>
+          </div>
+          
+        </article>
+
+        <article class="project-card reveal">
+          <div class="mini-visual" aria-hidden="true">
+            <svg viewBox="0 0 380 150">
+              <g fill="#0a1c33" stroke="rgba(148,197,255,.3)">
+                <rect x="46" y="34" width="72" height="92" rx="8"/><rect x="132" y="18" width="84" height="108" rx="8"/>
+                <rect x="230" y="44" width="64" height="82" rx="8"/>
+              </g>
+              <g fill="rgba(45,212,191,.55)">
+                <rect x="60" y="50" width="14" height="14" rx="3"/><rect x="88" y="50" width="14" height="14" rx="3"/>
+                <rect x="60" y="78" width="14" height="14" rx="3"/><rect x="88" y="78" width="14" height="14" rx="3"/>
+                <rect x="148" y="36" width="16" height="16" rx="3"/><rect x="180" y="36" width="16" height="16" rx="3"/>
+                <rect x="148" y="66" width="16" height="16" rx="3"/><rect x="180" y="66" width="16" height="16" rx="3"/>
+                <rect x="244" y="60" width="13" height="13" rx="3"/><rect x="268" y="60" width="13" height="13" rx="3"/>
+              </g>
+              <circle cx="322" cy="52" r="24" fill="rgba(45,212,191,.10)" stroke="rgba(45,212,191,.55)"/>
+              <path d="M311 52l8 8 15-16" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 126h330" stroke="rgba(148,197,255,.35)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="project-tag">Community Platform</p>
+          <h3>App Gate</h3>
+          <p class="project-sub">Residential Community App</p>
+          <p class="desc">A community management application inspired by MyGate, designed to streamline residential community operations.</p>
+          <ul>
+            <li>Visitor management and resident access</li>
+            <li>Communication, announcements, reservation slots, and buy &amp; sell features</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+            <span class="chip">Firestore</span><span class="chip">Firebase</span>
+          </div>
+         
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Experience Section</p>
+        <h2>Internships</h2>
+        <p>Early professional experience across web development, enterprise platforms, testing, and security-related implementation.</p>
+      </div>
+      <div class="timeline">
+        <article class="t-item reveal">
+          <div class="t-card">
+            <div class="t-top">
+              <h3>Software Engineer (Intern)</h3>
+              <span class="t-date">Sep 2026 – Dec 2026</span>
+            </div>
+            <p class="t-org">MediReach <span>· Dubai, United Arab Emirates</span></p>
+            <ul>
+              <li>Contributed to the design and development of the MediReach platform website.</li>
+              <li>Front-end development with HTML, CSS, and JavaScript, alongside software testing and quality assurance.</li>
+              <li>Worked across website development, software testing, and security-related implementation, gaining practical exposure to web development and AI concepts.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="t-item reveal">
+          <div class="t-card">
+            <div class="t-top">
+              <h3>Software Engineer (Intern)</h3>
+              <span class="t-date">Aug 2026 – Sep 2026</span>
+            </div>
+            <p class="t-org">Pega Systems <span>· Al Khobar, Saudi Arabia</span></p>
+            <ul>
+              <li>Participated in the Pega National Internship Program with TheSmartBridge, focusing on AI-first enterprise workforce skills.</li>
+              <li>Hands-on experience with Pega Platform, Pega Blueprint, case management, data modeling, Generative AI, and workflow automation.</li>
+              <li>Completed a capstone project involving low-code application development for real-world enterprise use cases.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Skills Section</p>
+        <h2>Technical Tools</h2>
+        <p>Foundations across development, security tooling, and the operational-technology concepts behind industrial systems.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-group reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>Development &amp; Systems</h3>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">C</span><span class="chip">HTML</span>
+            <span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Node.js</span>
+          </div>
+        </article>
+        <article class="skill-group reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Development Tools</h3>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span>
+            <span class="chip">Jupyter Notebook</span><span class="chip">Browser Development Tools</span>
+          </div>
+        </article>
+        <article class="skill-group reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Databases</h3>
+          <div class="chips">
+            <span class="chip">SQL</span><span class="chip">MongoDB</span><span class="chip">Visual FoxPro</span>
+          </div>
+        </article>
+        <article class="skill-group wide reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg>Security</h3>
+          <div class="chips">
+            <span class="chip">Antivirus &amp; Malware Protection</span><span class="chip">Firewall Systems</span>
+            <span class="chip">SQL Injection</span><span class="chip">Burp Suite</span>
+            <span class="chip">Nmap</span><span class="chip">Searchsploit</span>
+          </div>
+        </article>
+        <article class="skill-group wide reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10l6 4v-4l6 4V6h4v15H4Z"/><path d="M8 17h.01M13 17h.01M18 17h.01"/></svg>OT Security</h3>
+          <div class="chips">
+            <span class="chip">ICS</span><span class="chip">ESD</span><span class="chip">DCS</span>
+            <span class="chip">PLC</span><span class="chip">SCADA basics</span>
+            <span class="chip">Field Instruments</span><span class="chip">Industrial Security</span>
+          </div>
+        </article>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="oss reveal">
+        <div>
+          <p class="project-tag">Open Source</p>
+          <h3>Learning in public, contributing where I can</h3>
+          <p>I participate in open-source development through GitHub — exploring community-maintained repositories and contributing code improvements.</p>
+          <p>That means working with Git and GitHub forks, branches, commits, and pull requests while collaborating with established security projects, including:</p>
+          <a class="btn btn-ghost btn-small" href="https://github.com/SriramMagesh2008" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05.78 2.12v3.14c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            github.com/SriramMagesh2008
+          </a>
+        </div>
+        <div class="oss-list">
+          <div class="oss-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg><div>CrowdSec Hub<span>Crowdsecurity</span></div></div>
+          <div class="oss-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg><div>OWASP API Security<span>API security project</span></div></div>
+          <div class="oss-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><div>Nettacker<span>Security scanning</span></div></div>
+          <div class="oss-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><div>Intel Owl<span>Threat intelligence</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION & CERTS ================= -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Education & Certifications Section</p>
+        <h2>Education &amp; Training</h2>
+        <p>Computer Science Foundations, training across AI, Cybersecurity & Network Security.</p>
+      </div>
+      <div class="edu-grid">
+        <article class="edu-card reveal">
+          <span class="t-date">Expected Aug 2030</span>
+          <h3>National Institute of Technology Bhopal (NIT Bhopal)</h3>
+          <p><b>Bachelor of Technology, Computer Science &amp; Engineering</b><br>Bhopal, India</p>
+        </article>
+        <article class="edu-card reveal">
+          <span class="t-date">May 2026</span>
+          <h3>International Indian School Dammam</h3>
+          <p><b>High School Diploma</b><br>Al Khobar, Saudi Arabia</p>
+        </article>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>WhiteHat Jr.</b><span>Certified Game Developer</span></div>
+        </div>
+        <div class="cert reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>IIT Madras School Connect</b><span>Data Science &amp; Artificial Intelligence</span></div>
+        </div>
+        <div class="cert reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>Google &amp; Injaz UAE</b><span>Boost Your Productivity with AI</span></div>
+        </div>
+        <div class="cert reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>AI Singapore</b><span>Literacy in AI</span></div>
+        </div>
+        <div class="cert reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>IBM</b><span>Data Analysis &amp; Python</span></div>
+        </div>
+        <div class="cert reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>Teleperformance</b><span>Cloud Campus Ready</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="wrap" id="contact">
+    <div class="contact reveal">
+      <p class="sec-kicker">Contact</p>
+      <h2>Let’s connect around IT/OT security.</h2>
+      <p>I’m interested in connecting with people working in industrial security, network security, and open-source security tooling — and in learning from engineers building safer operational systems. You can find my work and reach me through GitHub and LinkedIn.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/srirammagesh" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/SriramMagesh2008" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05.78 2.12v3.14c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          View GitHub
+        </a>
+        <span class="contact-loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Al Khobar, Saudi Arabia
+        </span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Sriram Magesh — back to top">
+      <span class="monogram" aria-hidden="true">SM</span>
+      <span class="brand-text"><strong>Sriram Magesh</strong><span>ICS • Industrial Security • Network Security  • Ethical Systems</span></span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="https://github.com/SriramMagesh2008" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/srirammagesh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile menu
+  var btn = document.getElementById('menuBtn');
+  var links = document.getElementById('navLinks');
+  btn.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.closest('a')){
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-label','Open menu');
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && links.classList.contains('open')){
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      btn.focus();
+    }
+  });
+
+  // Reveal on scroll
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // Active nav link
+  var navAnchors = Array.prototype.slice.call(links.querySelectorAll('a'));
+  var sections = navAnchors.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navAnchors.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, {rootMargin: '-38% 0px -55% 0px'});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
